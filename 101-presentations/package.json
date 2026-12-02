@@ -1,0 +1,27 @@
+{
+  "name": "langfuse-101-presentations",
+  "version": "1.0.0",
+  "description": "Viewport-based Udemy presentation deck for teaching Langfuse in production.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 4274 --strictPort",
+    "build": "vite build",
+    "test": "playwright test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.0.3",
+    "highlight.js": "^11.11.1",
+    "lucide-react": "^1.24.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1"
+  }
+}

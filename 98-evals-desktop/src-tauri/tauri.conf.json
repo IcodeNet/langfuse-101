@@ -1,0 +1,38 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "98-Evals Feedback Loop",
+  "version": "0.1.0",
+  "identifier": "com.northwind.langfuse101.evals",
+  "build": {
+    "frontendDist": "../../98-evals/dist",
+    "beforeDevCommand": "cd ../98-evals && npx vite --host 0.0.0.0 --port 4273 --strictPort",
+    "beforeBuildCommand": "cd ../98-evals && npm run build"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "98-Evals Feedback Loop",
+        "width": 1400,
+        "height": 920,
+        "resizable": true,
+        "decorations": false,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; connect-src 'self' ipc: http://ipc.localhost http://127.0.0.1:8000; img-src 'self' asset: http://asset.localhost data:; script-src 'self'; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

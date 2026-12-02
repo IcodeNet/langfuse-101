@@ -1,0 +1,51 @@
+services:
+  librechat-api:
+    image: ghcr.io/danny-avila/librechat:latest
+    ports:
+      - "3080:3080"
+    depends_on:
+      - mongodb
+      - meilisearch
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      NODE_ENV: production
+      MONGO_URI: mongodb://mongodb:27017/LibreChat
+      MEILI_HOST: http://meilisearch:7700
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:-lesson18-meili-master-key}
+      LANGFUSE_HOST: ${LANGFUSE_INTERNAL_HOST:-http://host.docker.internal:3000}
+      LANGFUSE_BASE_URL: ${LANGFUSE_INTERNAL_HOST:-http://host.docker.internal:3000}
+      LANGFUSE_FORCE_FLUSH_ON_DISPOSE: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./librechat.yaml:/app/librechat.yaml:ro
+      - librechat_uploads:/app/client/public/images/uploads
+      - librechat_logs:/app/api/logs
+
+  mongodb:
+    image: mongo:8
+    volumes:
+      - librechat_mongodb:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.12.3
+    environment:
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:-lesson18-meili-master-key}
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - librechat_meili:/meili_data
+
+volumes:
+  librechat_mongodb:
+  librechat_meili:
+  librechat_uploads:
+  librechat_logs:

@@ -1,0 +1,30 @@
+{
+    "name": "node-ex",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Langfuse hierarchical spans demo with OpenAI tool calling (TypeScript)",
+    "scripts": {
+        "build": "tsup",
+        "start": "node dist/main.js",
+        "dev": "tsup --watch --onSuccess \"node dist/main.js\"",
+        "typecheck": "tsc --noEmit"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "dependencies": {
+        "@langfuse/client": "^5.9.1",
+        "@langfuse/otel": "^5.9.1",
+        "@langfuse/tracing": "^5.9.1",
+        "@opentelemetry/api": "^1.9.0",
+        "@opentelemetry/sdk-node": "^0.220.0",
+        "dotenv": "^16.4.5",
+        "openai": "^6.46.0"
+    },
+    "devDependencies": {
+        "@types/node": "^22.10.0",
+        "tsup": "^8.5.0",
+        "typescript": "^5.7.0"
+    }
+}

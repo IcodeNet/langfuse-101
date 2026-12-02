@@ -1,0 +1,13 @@
+[project]
+name = "16-user-feedback-loop"
+version = "0.1.0"
+description = "FastAPI backend for Langfuse user feedback loop"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "dotenv>=0.9.9",
+    "langfuse==4.14.0",
+    "openai>=2.44.0",
+]

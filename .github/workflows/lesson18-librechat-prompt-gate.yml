@@ -1,0 +1,54 @@
+name: Lesson 18 LibreChat prompt gate
+
+on:
+  pull_request:
+    paths:
+      - "18-librechat-langfuse-actions/**"
+      - ".github/workflows/lesson18-librechat-prompt-gate.yml"
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: "Prompt or model candidate to evaluate"
+        default: "candidate"
+        required: true
+
+jobs:
+  prompt-model-release-gate:
+    name: Prompt/model release gate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 18-librechat-langfuse-actions
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Compile lesson 18 gate scripts
+        run: python -m py_compile scripts/local_tools.py scripts/prompt_release_gate.py
+
+      - name: Validate self-contained LibreChat compose file
+        run: docker compose config --quiet
+
+      - name: Run lesson 18 prompt/model release gate
+        env:
+          PROMPT_CANDIDATE: ${{ github.event.inputs.candidate || 'candidate' }}
+          THRESHOLD_CITATION_COVERAGE: "1.0"
+          THRESHOLD_POLICY_SAFETY: "1.0"
+          THRESHOLD_ANSWER_COMPLETENESS: "0.75"
+          THRESHOLD_TONE_OF_VOICE: "1.0"
+          THRESHOLD_GROUNDING_TO_POLICY: "0.6"
+          THRESHOLD_LOCAL_TOOL_USE: "1.0"
+        run: uv run python scripts/prompt_release_gate.py --ci
+
+      - name: Explain release evidence
+        run: |
+          echo "Lesson 18 gate passed."
+          echo "Attach the gate output, reviewed Langfuse traces, dataset/experiment link, prompt/model candidate, and rollback label to the PR before promoting production."

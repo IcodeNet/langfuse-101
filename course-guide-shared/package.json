@@ -1,0 +1,6 @@
+{
+  "name": "@langfuse-101/course-guide-shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module"
+}

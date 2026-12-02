@@ -1,0 +1,10 @@
+[project]
+name = "13-ci-validation-gating"
+version = "0.1.0"
+description = "Deterministic Langfuse CI validation and gating dimensions"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "dotenv>=0.9.9",
+    "langfuse==4.14.0",
+]

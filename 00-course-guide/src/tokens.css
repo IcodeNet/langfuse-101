@@ -1,0 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap");
+
+:root {
+  --cg-font-sans: "IBM Plex Sans", sans-serif;
+  --cg-font-mono: "IBM Plex Mono", monospace;
+  --cg-bg: #f8fafc;
+  --cg-surface: rgba(255, 255, 255, 0.96);
+  --cg-surface-strong: #ffffff;
+  --cg-surface-soft: #eff6ff;
+  --cg-border: rgba(15, 23, 42, 0.12);
+  --cg-border-soft: #dbeafe;
+  --cg-border-accent: #9ac7ba;
+  --cg-text-strong: #0f172a;
+  --cg-text-body: #334155;
+  --cg-text-muted: #64748b;
+  --cg-brand: #2563eb;
+  --cg-brand-strong: #1e3a8a;
+  --cg-accent: #0f766e;
+  --cg-success-soft: #ecfdf5;
+  --cg-shadow-panel: 0 18px 44px rgba(15, 23, 42, 0.09);
+}

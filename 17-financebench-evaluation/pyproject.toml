@@ -1,0 +1,12 @@
+[project]
+name = "17-financebench-evaluation"
+version = "0.1.0"
+description = "Langfuse course - FinanceBench prompt/model evaluation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "certifi>=2025.11.12",
+    "langfuse==4.14.0",
+    "openai>=2.44.0",
+    "python-dotenv>=1.1.0",
+]

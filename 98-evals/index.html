@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>98-Evals Feedback Loop</title>
+    <meta name="color-scheme" content="dark light" />
+    <script>
+        // Apply the saved theme before first paint. Without JavaScript the page stays dark.
+        (function () {
+            var root = document.documentElement;
+            var choice = "dark";
+            try {
+                var saved = window.localStorage.getItem("lf101-theme");
+                if (saved === "light" || saved === "dark" || saved === "system") choice = saved;
+            } catch (e) { /* storage unavailable: keep the dark default */ }
+            var theme = choice;
+            if (choice === "system") {
+                try {
+                    theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+                } catch (e) { theme = "dark"; }
+            }
+            root.setAttribute("data-theme", theme);
+            root.setAttribute("data-theme-choice", choice);
+        })();
+    </script>
+</head>
+
+<body class="bg-slate-50 text-slate-900 font-sans antialiased p-0 m-0 min-h-screen overflow-x-hidden">
+    <div id="root" class="w-full max-w-[1440px] mx-auto px-4 py-6 sm:px-6 lg:px-8"></div>
+    <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

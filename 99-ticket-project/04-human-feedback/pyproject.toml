@@ -1,0 +1,5 @@
+[project]
+name = "04-human-feedback"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["langfuse==4.14.0", "openai>=2.44.0", "pydantic>=2.0"]

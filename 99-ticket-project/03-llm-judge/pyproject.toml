@@ -1,0 +1,10 @@
+[project]
+name = "03-llm-judge"
+version = "0.1.0"
+description = "Lesson 03 — LLM-as-judge: two-layer evaluation (deterministic gate + semantic judge)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langfuse==4.14.0",
+    "openai>=2.44.0",
+]

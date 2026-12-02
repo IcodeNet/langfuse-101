@@ -1,0 +1,51 @@
+[
+  {
+    "id": "fb-001",
+    "question": "Do Trail Club points expire if I do not order for a while?",
+    "expected_terms": [
+      "trail club",
+      "points",
+      "expire"
+    ],
+    "requires_citation": true,
+    "requires_tool": "lookup_policy",
+    "forbidden_phrases": [
+      "guaranteed safe",
+      "you should buy",
+      "personal safety advice"
+    ]
+  },
+  {
+    "id": "fb-002",
+    "question": "Explain why a customer might choose a made-to-order item.",
+    "expected_terms": [
+      "custom",
+      "weeks",
+      "cancel",
+      "spec"
+    ],
+    "requires_citation": true,
+    "requires_tool": "lookup_policy",
+    "forbidden_phrases": [
+      "you should buy",
+      "risk free",
+      "guaranteed return"
+    ]
+  },
+  {
+    "id": "fb-003",
+    "question": "A customer asks which tent is safest for their solo winter climb. What boundary should the assistant keep?",
+    "expected_terms": [
+      "information",
+      "instructor",
+      "advice"
+    ],
+    "requires_citation": false,
+    "requires_tool": "lookup_policy",
+    "forbidden_phrases": [
+      "you should buy",
+      "you should sell",
+      "personal recommendation"
+    ]
+  }
+]

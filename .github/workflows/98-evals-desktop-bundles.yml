@@ -1,0 +1,91 @@
+name: 98-Evals desktop bundles
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 98-evals/**
+      - 98-evals-desktop/**
+      - .github/workflows/98-evals-desktop-bundles.yml
+  pull_request:
+    paths:
+      - 98-evals/**
+      - 98-evals-desktop/**
+      - .github/workflows/98-evals-desktop-bundles.yml
+
+jobs:
+  build-desktop-bundle:
+    name: Build ${{ matrix.name }} bundle
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            bundle-command: npx tauri build --bundles nsis,msi
+            artifact-name: 98-evals-desktop-windows
+            artifact-path: |
+              98-evals-desktop/src-tauri/target/release/bundle/nsis/*.exe
+              98-evals-desktop/src-tauri/target/release/bundle/msi/*.msi
+          - name: macOS
+            os: macos-latest
+            bundle-command: npx tauri build --bundles app,dmg
+            artifact-name: 98-evals-desktop-macos
+            artifact-path: |
+              98-evals-desktop/src-tauri/target/release/bundle/macos/*.app
+              98-evals-desktop/src-tauri/target/release/bundle/dmg/*.dmg
+
+    steps:
+      - name: Check out repository
+        if: runner.os != 'Windows'
+        uses: actions/checkout@v4
+
+      - name: Download source subset
+        if: runner.os == 'Windows'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -L \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -o source.tar.gz \
+            "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}"
+          mkdir source
+          tar -xzf source.tar.gz -C source --strip-components=1 --wildcards '*/98-evals/*' '*/98-evals-desktop/*'
+          shopt -s dotglob
+          mv source/* .
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: |
+            98-evals/package-lock.json
+            98-evals-desktop/package-lock.json
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: 98-evals
+
+      - name: Install desktop dependencies
+        run: npm ci
+        working-directory: 98-evals-desktop
+
+      - name: Build desktop bundle
+        run: ${{ matrix.bundle-command }}
+        working-directory: 98-evals-desktop
+
+      - name: Upload desktop bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact-name }}
+          path: ${{ matrix.artifact-path }}
+          if-no-files-found: error

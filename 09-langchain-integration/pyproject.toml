@@ -1,0 +1,14 @@
+[project]
+name = "09-langchain-integration"
+version = "0.1.0"
+description = "Langfuse course — LangChain Integration (Azure OpenAI, LangGraph, custom callbacks)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langfuse==4.14.0",
+    "openai>=2.44.0",
+    "langchain>=0.3.0",
+    "langchain-openai>=0.3.0",
+    "langgraph>=0.2.0",
+    "python-dotenv>=1.1.0",
+]

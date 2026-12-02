@@ -1,0 +1,87 @@
+name: Deploy to GitHub Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 98-evals/**
+      - 101-presentations/**
+      - .github/workflows/98-evals-pages.yml
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build sites
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: 98-evals/package-lock.json
+
+      - name: Install 98-evals dependencies
+        run: npm ci
+        working-directory: 98-evals
+
+      - name: Run link tests
+        run: npm run test:links
+        working-directory: 98-evals
+
+      - name: Build 98-evals
+        run: npm run build
+        working-directory: 98-evals
+        env:
+          GITHUB_PAGES: "true"
+
+      - name: Install 101-presentations dependencies
+        run: npm ci
+        working-directory: 101-presentations
+
+      - name: Build 101-presentations
+        run: npm run build
+        working-directory: 101-presentations
+        env:
+          GITHUB_PAGES: "true"
+
+      - name: Combine site artifacts
+        run: |
+          mkdir -p _site/decks
+          cp -r 98-evals/dist/. _site/
+          cp -r 101-presentations/dist/. _site/decks/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

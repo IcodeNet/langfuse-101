@@ -1,0 +1,30 @@
+# Secrets — never commit real .env files (only .env*.example templates)
+.env
+**/.env
+
+/AGENTS.md
+/.agents
+.cursor
+.claude
+
+# Python
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Node
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+00b-langfuse-local-setup/keys
+16-user-feedback-loop/frontend/test-results
+
+# Generated repo context bundles
+repomix-output*
+
+# Downloaded CI artifacts
+artifacts/
+test-results

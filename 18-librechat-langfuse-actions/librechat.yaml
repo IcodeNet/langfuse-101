@@ -1,0 +1,37 @@
+version: "1.2.1"
+cache: true
+
+endpoints:
+  all:
+    titleConvo: false
+  agents:
+    recursionLimit: 30
+
+interface:
+  endpointsMenu: true
+  modelSelect: true
+  parameters: false
+  sidePanel: true
+  presets: true
+  prompts: true
+  bookmarks: true
+
+registration:
+  socialLogins: []
+
+speech:
+  tts:
+    openai:
+      url: ""
+
+modelSpecs:
+  enforce: false
+  list:
+    - name: "Retail Release Candidate"
+      label: "Retail Release Candidate"
+      description: "Use this spec when generating learner traces for the lesson 18 release loop."
+      preset:
+        endpoint: "openAI"
+        model: "gpt-4o-mini"
+        temperature: 0.2
+        promptPrefix: "You are Flo, a careful retail assistant. Follow docs/assistant-policy.md: stay grounded, avoid personalised safety advice, use calm plain English, and cite the source or policy basis when possible. Use the lesson's local policy/tool docs as the source of truth for release evidence."

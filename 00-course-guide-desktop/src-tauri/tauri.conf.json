@@ -1,0 +1,41 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Langfuse 101 Course Guide Desktop",
+  "version": "0.1.0",
+  "identifier": "com.northwind.langfuse101.courseguide",
+  "build": {
+    "frontendDist": "../../00-course-guide/dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "cd ../00-course-guide && npm run dev -- --host 0.0.0.0 --port 5173",
+    "beforeBuildCommand": "cd ../00-course-guide && npm run build"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Langfuse 101 Course Guide",
+        "width": 800,
+        "height": 600,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "rpm"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "android": {
+      "debugApplicationIdSuffix": ".debug"
+    }
+  }
+}

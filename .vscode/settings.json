@@ -1,0 +1,25 @@
+{
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+  "python.terminal.activateEnvironment": true,
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "ruff.nativeServer": "on",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "files.associations": {
+    ".env.example": "dotenv",
+    ".env.local": "dotenv"
+  },
+  "typescript.tsdk": "16-user-feedback-loop/frontend/node_modules/typescript/lib",
+  "eslint.workingDirectories": [
+    "11-hierarchical-guardrails/node-ex",
+    "16-user-feedback-loop/frontend"
+  ]
+}
